@@ -26,9 +26,17 @@ namespace Cobble
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            if (Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName).Length == 2)
+            int processCount = Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName).Length;
+            if (processCount == 2)
             {
+                
                 MessageBox.Show("请在托盘打开 Cobble", "提示");
+                Current.Shutdown();
+                //如果没 Shut 掉
+                return;
+            }
+            else if (processCount > 2)
+            {
                 Current.Shutdown();
                 //如果没 Shut 掉
                 return;
