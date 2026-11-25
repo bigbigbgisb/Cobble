@@ -49,6 +49,12 @@
         <DataTemplate DataType="{x:Type vm:EasterEggPageViewModel}">
             <views:EasterEggPage></views:EasterEggPage>
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:AchievementPageViewModel}">
+            <views:AchievementPage></views:AchievementPage>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:HelpPageViewModel}">
+            <views:HelpPage></views:HelpPage>
+        </DataTemplate>
     </Window.Resources>
     <Border  HorizontalAlignment="Stretch" VerticalAlignment="Stretch"  Background="{Binding ThemeViewModel.BaseBrush}">
         <Grid HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
@@ -66,25 +72,27 @@
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="Auto"></ColumnDefinition>
                         <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="10*"></ColumnDefinition>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
-                        <ColumnDefinition Width="Auto"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
                         <ColumnDefinition Width="Auto"></ColumnDefinition>
                     </Grid.ColumnDefinitions>
                     <Image Margin="8,6,0,2"  VerticalAlignment="Center" Source="pack://application:,,,/Cobble;component/Assets/CobbleIcon.png"></Image>
-                    <Button BorderThickness="0" Command="{Binding ToTimetablePageCommand}" HorizontalContentAlignment="Left"   Padding="8,4,18,4"  Margin="8,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="1" Background="{Binding ThemeViewModel.TransparentBrush}" Content="课表"></Button>
-                    <Button BorderThickness="0" Command="{Binding ToLuckyDrawPageCommand}"  HorizontalContentAlignment="Left"   Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="2" Background="{Binding ThemeViewModel.TransparentBrush}" Content="抽奖"></Button>
-                    <Button BorderThickness="0" Command="{Binding ToMemoPageCommand}" HorizontalContentAlignment="Left"  Padding="12,4,28,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="3" Background="{Binding ThemeViewModel.TransparentBrush}" Content="备忘"></Button>
-                    <Button BorderThickness="0" Command="{Binding ToSettingsPageCommand}" HorizontalContentAlignment="Left"  Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="4" Background="{Binding ThemeViewModel.TransparentBrush}" Content="设置"></Button>
-                    <Border  MouseDown="TitleBar_MouseDown" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{Binding ThemeViewModel.BaseBrush}" x:Name="DragBar" Grid.Column="5" ></Border>
-                    <Button BorderThickness="0" Click="Minimize_Click" x:Name="Minimize" HorizontalContentAlignment="Left"  Padding="18,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="6" Background="{Binding ThemeViewModel.TransparentBrush}" Content="–"></Button>
-                    <Button BorderThickness="0" Click="Maximize_Click" x:Name="Maximize" HorizontalContentAlignment="Left"  Padding="18,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="7" Background="{Binding ThemeViewModel.TransparentBrush}" Content="□"></Button>
-                    <Button BorderThickness="0" Click="Close_Click" x:Name="Exit" HorizontalContentAlignment="Left" Margin="0,0,8,0"  Padding="18,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="8" Background="{Binding ThemeViewModel.TransparentBrush}" Content="×"></Button>
-                    <Button BorderThickness="0" Command="{Binding ToEasterEggPageCommand}" Cursor="Hand" HorizontalContentAlignment="Left"   Padding="3.000000000001,3.000000000001"  Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="9" Background="{Binding ThemeViewModel.TransparentBrush}"></Button>
+                    <StackPanel Grid.Column="1" Orientation="Horizontal">
+                        <Button BorderThickness="0" Command="{Binding ToTimetablePageCommand}" HorizontalContentAlignment="Left"   Padding="8,4,18,4"  Margin="8,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}"  Background="{Binding ThemeViewModel.TransparentBrush}" Content="课表"></Button>
+                        <Button BorderThickness="0" Command="{Binding ToLuckyDrawPageCommand}"  HorizontalContentAlignment="Left"   Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Background="{Binding ThemeViewModel.TransparentBrush}" Content="抽奖"></Button>
+                        <Button BorderThickness="0" Command="{Binding ToMemoPageCommand}" HorizontalContentAlignment="Left"  Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}"  Background="{Binding ThemeViewModel.TransparentBrush}" Content="备忘"></Button>
+                        <Button BorderThickness="0" Command="{Binding ToSettingsPageCommand}" HorizontalContentAlignment="Left"  Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Background="{Binding ThemeViewModel.TransparentBrush}" Content="设置"></Button>
+                        <Button BorderThickness="0" Command="{Binding ToAchievementPageCommand}" HorizontalContentAlignment="Left"  Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Background="{Binding ThemeViewModel.TransparentBrush}" Content="成就"></Button>
+                        <Button BorderThickness="0" Command="{Binding ToHelpPageCommand}" HorizontalContentAlignment="Left"  Padding="12,4,18,4" Margin="4,8,4,4" Foreground="{Binding ThemeViewModel.MainForeground}" Background="{Binding ThemeViewModel.TransparentBrush}" Content="帮助"></Button>
+                    </StackPanel>
+                    
+                    <Border  MouseDown="TitleBar_MouseDown" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Background="{Binding ThemeViewModel.BaseBrush}" x:Name="DragBar" Grid.Column="2" ></Border>
+                    <StackPanel Orientation="Horizontal" Grid.Column="3">
+                        <Button BorderThickness="0" Click="Minimize_Click" x:Name="Minimize" HorizontalContentAlignment="Left"  Padding="18,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="7" Background="{Binding ThemeViewModel.TransparentBrush}" Content="–"></Button>
+                        <Button BorderThickness="0" Click="Maximize_Click" x:Name="Maximize" HorizontalContentAlignment="Left"  Padding="18,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="8" Background="{Binding ThemeViewModel.TransparentBrush}" Content="□"></Button>
+                        <Button BorderThickness="0" Click="Close_Click" x:Name="Exit" HorizontalContentAlignment="Left" Margin="0,0,8,0"  Padding="18,4" Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="9" Background="{Binding ThemeViewModel.TransparentBrush}" Content="×"></Button>
+                        <Button BorderThickness="0" Command="{Binding ToEasterEggPageCommand}" Cursor="Hand" HorizontalContentAlignment="Left"   Padding="3.000000000001,3.000000000001"  Foreground="{Binding ThemeViewModel.MainForeground}" Grid.Column="10" Background="{Binding ThemeViewModel.TransparentBrush}"></Button>
+                    </StackPanel>
+                    
                 </Grid>
             </Border>
             <tb:TaskbarIcon IconSource="pack://application:,,,/Cobble;component/Assets/CobbleIcon.ico" ToolTipText="Cobble" TrayMouseDoubleClick="TaskbarIcon_TrayMouseDoubleClick">

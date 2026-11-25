@@ -24,8 +24,13 @@ namespace Cobble.Models
         public required CobbleTheme CobbleTheme { get; set; }
 
     }
+    public class AchievementsData
+    {
+        public required Dictionary<string, DateTime> Achievements { get; set; }
+    }
     public class ApplicationData
     {
+        public required AchievementsData AchievementsData { get; set; }
         public required string Version { get; set; }
         public required bool IsAllowAutoStart { get; set; }
         public required MemoPageData MemoPageData { get; set; }
@@ -47,7 +52,8 @@ namespace Cobble.Models
                 TipText = [],
                 LessonTimes = []
             },
-            GlobalSettingsData = new() { IsAutoShowDashboard = true,IsDarkTheme = true,TempStopDashboardDuration = TimeSpan.FromMinutes(3),CobbleTheme = CobbleTheme.Dark},
+            GlobalSettingsData = new() { IsAutoShowDashboard = true, IsDarkTheme = true, TempStopDashboardDuration = TimeSpan.FromMinutes(3), CobbleTheme = CobbleTheme.Dark },
+            AchievementsData = new() { Achievements = [] },
             Version = Assembly.GetExecutingAssembly()?.GetName()?.Version?.ToString() ?? "Unknown Version",
             IsAllowAutoStart = true,
         };

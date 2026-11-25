@@ -4,10 +4,16 @@
     <_LastSelectedProfileId>C:\Users\user\Desktop\c#_document\Cobble\Cobble\Properties\PublishProfiles\FolderProfile.pubxml</_LastSelectedProfileId>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Update="Views\AchievementPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Update="Views\DashboardPopupWindow.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Views\EasterEggPage.xaml.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Update="Views\HelpPage.xaml.cs">
       <SubType>Code</SubType>
     </Compile>
     <Compile Update="Views\LuckyDrawPage.xaml.cs">

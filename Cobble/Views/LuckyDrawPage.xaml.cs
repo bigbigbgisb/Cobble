@@ -8,6 +8,7 @@ namespace Cobble.Views
     
     public partial class LuckyDrawPage : UserControl
     {
+
         private bool _isPulling = false;
         public LuckyDrawPage()
         {

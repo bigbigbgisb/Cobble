@@ -279,7 +279,8 @@ namespace Cobble.ViewModels
                 _isPausedTimer = true;
                 await Task.Delay((int)_applicationData.GlobalSettingsData.TempStopDashboardDuration.TotalMilliseconds);
                 _isPausedTimer = false;
-                _timer.Start();
+                if (_applicationData.GlobalSettingsData.IsAutoShowDashboard)
+                    _timer.Start();
             });
             WeakReferenceMessenger.Default.Register<HideTimetablePopupMessage>(this, (r, m) =>
             {

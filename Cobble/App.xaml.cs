@@ -26,10 +26,12 @@ namespace Cobble
         protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
-            if (Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName).Length > 1)
+            if (Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName).Length == 2)
             {
                 MessageBox.Show("请在托盘打开 Cobble", "提示");
                 Current.Shutdown();
+                //如果没 Shut 掉
+                return;
             }
             var serviceCollection = new ServiceCollection();
             Log.Logger = new LoggerConfiguration().MinimumLevel
@@ -60,6 +62,8 @@ namespace Cobble
             serviceCollection.AddSingleton<LuckyDrawPageViewModel>();
             serviceCollection.AddSingleton<SettingsPageViewModel>();
             serviceCollection.AddSingleton<EasterEggPageViewModel>();
+            serviceCollection.AddSingleton<AchievementPageViewModel>();
+            serviceCollection.AddSingleton<HelpPageViewModel>();
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
             //Add app data to container.
@@ -93,7 +97,15 @@ namespace Cobble
                     WeakReferenceMessenger.Default.Send(new ShowTipMessage("启动时读取数据失败,初始化为空数据", true));
                 }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
             }
-            appData ??= ApplicationData.Default;
+            if (appData is null)
+            {
+                appData = ApplicationData.Default;
+                appData.AchievementsData.Achievements["第一次进入软件"] = DateTime.Now;
+                _ = Current.Dispatcher.BeginInvoke(() =>
+                {
+                    WeakReferenceMessenger.Default.Send(new ShowTipMessage("第一次进入软件", false));
+                }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+            }
             appCache ??= ApplicationCache.Default;
             Log.Logger.Information("软件版本 {Version}", Assembly.GetExecutingAssembly()?.GetName()?.Version?.ToString() ?? "Unknown Version");
             Log.Logger.Information("存档版本 {AppDataVersion}", appData.Version);

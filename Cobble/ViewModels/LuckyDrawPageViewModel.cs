@@ -1,10 +1,13 @@
 ﻿using Cobble.Abstractions;
+using Cobble.Messages;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using CommunityToolkit.Mvvm.Messaging;
 namespace Cobble.ViewModels
 {
     public partial class LuckyDrawPageViewModel(ThemeViewModel themeViewModel, IWindowService windowService) : PageViewModelBase(themeViewModel, windowService)
     {
+        private int _dailyDrawCount;
         [ObservableProperty]
         private string _currentItem = "还没抽奖噢";
         //硬编码是为了垄断一下修改权 不用管
@@ -31,6 +34,11 @@ namespace Cobble.ViewModels
         [RelayCommand]
         private async Task Draw()
         {
+            if (_dailyDrawCount % 5 == 0 && _dailyDrawCount != 0)
+            {
+                WeakReferenceMessenger.Default.Send(new AddAchievementMessage($"累计抽了 {_dailyDrawCount} 次奖!"));
+                WeakReferenceMessenger.Default.Send(new ShowTipMessage($"自从打开软件已经抽了 {_dailyDrawCount} 次奖咯", false));
+            }
             //随机跳动
             int time = 0;
             while (time < 3000)
@@ -55,6 +63,7 @@ namespace Cobble.ViewModels
                 else randomNumber -= pair.Value;
             }
             CurrentItem = pairResult.Key;
+            _dailyDrawCount++;
         }
     }
 }

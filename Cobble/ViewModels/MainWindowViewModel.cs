@@ -38,6 +38,18 @@ namespace Cobble.ViewModels
         private void ToEasterEggPage()
         {
             NavigationService.NavigateTo<EasterEggPageViewModel>();
+            WeakReferenceMessenger.Default.Send(new AddAchievementMessage("发现了彩蛋欸"));
+            WeakReferenceMessenger.Default.Send(new ShowTipMessage("你发现了??", true));
+        }
+        [RelayCommand]
+        private void ToHelpPage()
+        {
+            NavigationService.NavigateTo<HelpPageViewModel>();
+        }
+        [RelayCommand]
+        private void ToAchievementPage()
+        {
+            NavigationService.NavigateTo<AchievementPageViewModel>();  
         }
         public MainWindowViewModel(ThemeViewModel themeViewModel, INavigationService navigationService, IWindowService windowService, ILogger<MainWindowViewModel> logger,ApplicationData applicationData) : base(themeViewModel)
         {
