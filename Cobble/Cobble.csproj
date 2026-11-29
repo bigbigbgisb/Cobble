@@ -5,9 +5,9 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<UseWPF>true</UseWPF>
-		<Version>2.1.2.1</Version>
-		<AssemblyVersion>2.1.2.1</AssemblyVersion>
-		<FileVersion>2.1.2.1</FileVersion>
+		<Version>3.0.0.0</Version>
+		<AssemblyVersion>3.0.0.0</AssemblyVersion>
+		<FileVersion>3.0.0.0</FileVersion>
 		<ApplicationIcon>Assets\CobbleIcon.ico</ApplicationIcon>
 	</PropertyGroup>
 	
@@ -29,6 +29,9 @@
 		<PackageReference Include="Serilog.Extensions.Logging" Version="10.0.0" />
 		<PackageReference Include="Serilog.Sinks.File" Version="7.0.0" />
 		<PackageReference Include="WindowsAutostartApi" Version="1.0.2" />
+		<Reference Include="CobbleShared">
+		  <HintPath>..\..\CobbleShared\CobbleShared\bin\Debug\net10.0\CobbleShared.dll</HintPath>
+		</Reference>
 		<Compile Update="**\*.cs" CopyToOutputDirectory="PreserveNewest"></Compile>
 		<None Update="Assets\*.mp3" CopyToOutputDirectory="PreserveNewest"></None>
 		

@@ -1,4 +1,5 @@
-﻿using System.Collections.ObjectModel;
+﻿using Cobble.Shared.Models;
+using System.Collections.ObjectModel;
 using System.Reflection;
 namespace Cobble.Models
 {
@@ -31,6 +32,7 @@ namespace Cobble.Models
     public class ApplicationData
     {
         public required AchievementsData AchievementsData { get; set; }
+        public required MachineCode? MachineCode { get; set; }
         public required string Version { get; set; }
         public required bool IsAllowAutoStart { get; set; }
         public required MemoPageData MemoPageData { get; set; }
@@ -55,6 +57,7 @@ namespace Cobble.Models
             GlobalSettingsData = new() { IsAutoShowDashboard = true, IsDarkTheme = true, TempStopDashboardDuration = TimeSpan.FromMinutes(3), CobbleTheme = CobbleTheme.Dark },
             AchievementsData = new() { Achievements = [] },
             Version = Assembly.GetExecutingAssembly()?.GetName()?.Version?.ToString() ?? "Unknown Version",
+            MachineCode = null,
             IsAllowAutoStart = true,
         };
     }

@@ -1,6 +1,7 @@
 ﻿using Cobble.Abstractions;
 using Cobble.Messages;
 using Cobble.Models;
+using Cobble.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
@@ -10,6 +11,7 @@ namespace Cobble.ViewModels
     public partial class MainWindowViewModel : ViewModelBase
     {
         private ILogger<MainWindowViewModel> _logger;
+        private readonly RollingTimer _rollingTimer;
         [ObservableProperty]
         INavigationService _navigationService;
         IWindowService _windowService;
@@ -51,11 +53,13 @@ namespace Cobble.ViewModels
         {
             NavigationService.NavigateTo<AchievementPageViewModel>();  
         }
-        public MainWindowViewModel(ThemeViewModel themeViewModel, INavigationService navigationService, IWindowService windowService, ILogger<MainWindowViewModel> logger,ApplicationData applicationData) : base(themeViewModel)
+        public MainWindowViewModel(ThemeViewModel themeViewModel, INavigationService navigationService, IWindowService windowService, ILogger<MainWindowViewModel> logger,ApplicationData applicationData, RollingTimer rollingTimer) : base(themeViewModel)
         {
             ThemeViewModel.ChangeTheme(applicationData.GlobalSettingsData.CobbleTheme);
             NavigationService = navigationService;
             _logger = logger;
+            _rollingTimer = rollingTimer;
+            _rollingTimer.Start();
             _windowService = windowService;
             ToTimetablePage();
             WeakReferenceMessenger.Default.Register<ToggleDashboardPopupMessage>(this, (r, m) =>

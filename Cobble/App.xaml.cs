@@ -29,7 +29,7 @@ namespace Cobble
             int processCount = Process.GetProcessesByName(Process.GetCurrentProcess().ProcessName).Length;
             if (processCount == 2)
             {
-                
+
                 MessageBox.Show("请在托盘打开 Cobble", "提示");
                 Current.Shutdown();
                 //如果没 Shut 掉
@@ -63,6 +63,7 @@ namespace Cobble
             serviceCollection.AddSingleton<INavigationService, Cobble.Services.NavigationService>();
             serviceCollection.AddSingleton<IWindowService, WindowService>();
             serviceCollection.AddSingleton<ThemeViewModel>();
+            serviceCollection.AddSingleton<ApiClient>();
             serviceCollection.AddSingleton<TimetablePageViewModel>();
             serviceCollection.AddSingleton<MemoPageViewModel>();
             serviceCollection.AddSingleton<TimetablePopupWindowViewModel>();
@@ -74,11 +75,15 @@ namespace Cobble
             serviceCollection.AddSingleton<HelpPageViewModel>();
             serviceCollection.AddSingleton<MainWindowViewModel>();
             serviceCollection.AddSingleton<MainWindow>();
+            
             //Add app data to container.
             var store = new ApplicationDataStore();
             var cacheStore = new ApplicationCacheStore();
             ApplicationData? appData;
             ApplicationCache? appCache;
+
+
+            //Data
             try
             {
                 appData = await store.LoadAsync(AppDataPath);
@@ -114,6 +119,8 @@ namespace Cobble
                     WeakReferenceMessenger.Default.Send(new ShowTipMessage("第一次进入软件", false));
                 }, System.Windows.Threading.DispatcherPriority.ApplicationIdle);
             }
+
+            //Cache
             appCache ??= ApplicationCache.Default;
             Log.Logger.Information("软件版本 {Version}", Assembly.GetExecutingAssembly()?.GetName()?.Version?.ToString() ?? "Unknown Version");
             Log.Logger.Information("存档版本 {AppDataVersion}", appData.Version);
@@ -139,6 +146,8 @@ namespace Cobble
             {
                 return appCache;
             });
+            serviceCollection.AddSingleton<ApiService>();
+            serviceCollection.AddSingleton<RollingTimer>();
             //Set auto start.
             var manager = new StartupManager();
             if (appData.IsAllowAutoStart)

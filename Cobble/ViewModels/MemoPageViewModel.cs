@@ -151,6 +151,16 @@ namespace Cobble.ViewModels
                 }
                 WeakReferenceMessenger.Default.Send(new ShowTipMessage($"成功保存备忘录于 {filePath}", false));
             });
+            WeakReferenceMessenger.Default.Register<AddMemoMessage>(this, (r, m) =>
+            {
+                CurrentSubject = m.MemoInfo.LessonName;
+                CurrentMemo = m.MemoInfo.Message;
+                AddMemo();
+            });
+            WeakReferenceMessenger.Default.Register<RemoveMemoMessage>(this, (r, m) =>
+            {
+                DeleteMemo((m.MemoInfo.Message, m.MemoInfo.LessonName));
+            });
         }
     }
 }
