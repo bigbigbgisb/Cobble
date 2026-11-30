@@ -41,6 +41,7 @@ namespace Cobble.Services
                 else if (command is DisableAutoShowCommand) WeakReferenceMessenger.Default.Send<StopAutoShowTimerMessage>();
                 else if (command is AddMemoCommand addMemoCommand) WeakReferenceMessenger.Default.Send(new AddMemoMessage(addMemoCommand.MemoInfo));
                 else if (command is RemoveMemoCommand removeMemoCommand) WeakReferenceMessenger.Default.Send(new RemoveMemoMessage(removeMemoCommand.MemoInfo));
+                else if (command is SendRemoteMessageCommand remoteMessageCommand) WeakReferenceMessenger.Default.Send(new ShowRemoteMessagePopupWindowMessage(remoteMessageCommand.RemoteMessage));
             }
         }
     }
