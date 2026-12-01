@@ -38,7 +38,7 @@ namespace Cobble.Models
         public required MemoPageData MemoPageData { get; set; }
         public required TimetablePageData TimetablePageData { get; set; }
         public required GlobalSettingsData GlobalSettingsData { get; set; }
-        public static ApplicationData Default { get; } = new()
+        public static ApplicationData Default { get => new()
         {
             MemoPageData = new()
             {
@@ -59,6 +59,6 @@ namespace Cobble.Models
             Version = Assembly.GetExecutingAssembly()?.GetName()?.Version?.ToString() ?? "Unknown Version",
             MachineCode = null,
             IsAllowAutoStart = true,
-        };
+        }; }
     }
 }

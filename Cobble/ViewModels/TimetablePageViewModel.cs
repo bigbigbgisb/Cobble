@@ -73,6 +73,7 @@ namespace Cobble.ViewModels
         private void UpdateCurrentAndNextLesson()
         {
             var currentLessons = GetCurrentLessonInfos();
+            if (LessonTimes.Count == 0) return;
             DateTime now = LessonTimes[0].StartTime.Date + DateTime.Now.TimeOfDay;
             int index = -1;
             string currentLesson = "";
@@ -232,6 +233,7 @@ namespace Cobble.ViewModels
             };
             _timer.Tick += (s, e) =>
             {
+                if (LessonTimes.Count == 0) return;
                 DateTime now = LessonTimes[0].StartTime.Date + DateTime.Now.TimeOfDay;
                 if (now > LessonTimes[^1].EndTime)
                 {
