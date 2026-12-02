@@ -3,9 +3,12 @@
     public class ApplicationCache
     {
         public DateTime LastTime { get; set; }
-        public static ApplicationCache Default { get; } = new()
+        public static ApplicationCache Default
         {
-            LastTime = DateTime.Now
-        };
+            get => new()
+            {
+                LastTime = DateTime.Now
+            };
+        }
     }
 }
