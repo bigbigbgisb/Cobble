@@ -35,7 +35,14 @@ namespace Cobble.ViewModels
         {
             if (CheckDataInput("输入时间(分)非数字",_durationInput,out int result))
             {
-                _duration = TimeSpan.FromMinutes(result);
+                try
+                {
+                    _duration = TimeSpan.FromMinutes(result);
+                }
+                catch
+                {
+                    WeakReferenceMessenger.Default.Send(new ShowTipMessage("输入数据过大", true));
+                }
                 _applicationData.GlobalSettingsData.TempStopDashboardDuration = _duration;
             }
         }
