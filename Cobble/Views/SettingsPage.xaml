@@ -60,6 +60,11 @@
                 </StackPanel>
             </ScrollViewer>
         </Border>
-        <TextBlock FontSize="8" Margin="12" HorizontalAlignment="Right" VerticalAlignment="Bottom" Foreground="{Binding ThemeViewModel.MainForeground}" Opacity="0.4" Text="bigbigbgisb"></TextBlock>
+        <StackPanel Margin="12" HorizontalAlignment="Right" VerticalAlignment="Bottom">
+            <TextBlock FontSize="12"  Foreground="{Binding ThemeViewModel.MainForeground}" Opacity="0.9" Text="{Binding ApplicationData.MachineCode.Code, StringFormat='本机机器码 {0}'}"></TextBlock>
+            <TextBlock FontSize="12"  Foreground="{Binding ThemeViewModel.MainForeground}" Opacity="0.9" Text="{Binding ApplicationData.Version, StringFormat='软件版本号 {0}'}"></TextBlock>
+            <TextBlock FontSize="12"  Foreground="{Binding ThemeViewModel.MainForeground}" Opacity="0.4" Text="By bigbigbgisb"></TextBlock>
+        </StackPanel>
+        
     </Grid>
 </UserControl>

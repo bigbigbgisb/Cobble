@@ -9,7 +9,8 @@ namespace Cobble.ViewModels
 {
     public partial class SettingsPageViewModel : PageViewModelBase
     {
-        private ApplicationData _applicationData;
+        [ObservableProperty]
+        ApplicationData _applicationData;
         [ObservableProperty]
         string _durationInput = "";
         private TimeSpan _duration;
@@ -50,19 +51,19 @@ namespace Cobble.ViewModels
         private void StopAutoShowTimer()
         {
             WeakReferenceMessenger.Default.Send<StopAutoShowTimerMessage>();
-            _applicationData.GlobalSettingsData.IsAutoShowDashboard = false;
+            ApplicationData.GlobalSettingsData.IsAutoShowDashboard = false;
         }
         [RelayCommand]
         private void StartAutoShowTimer()
         {
             WeakReferenceMessenger.Default.Send<StartAutoShowTimerMessage>();
-            _applicationData.GlobalSettingsData.IsAutoShowDashboard = true;
+            ApplicationData.GlobalSettingsData.IsAutoShowDashboard = true;
         }
 
         
         public SettingsPageViewModel(ThemeViewModel themeViewModel, IWindowService windowService,ApplicationData applicationData) : base(themeViewModel, windowService)
         {
-            _applicationData = applicationData;
+            ApplicationData = applicationData;
             DurationInput = ((int)applicationData.GlobalSettingsData.TempStopDashboardDuration.TotalMinutes).ToString();
         }
     }
